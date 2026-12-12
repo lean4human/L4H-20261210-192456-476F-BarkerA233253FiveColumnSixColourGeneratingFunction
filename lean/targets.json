@@ -24,6 +24,30 @@
           "value": "这个有理生成函数给出一个三阶递推式，从前三个正高度的计数出发即可求出其余各项。"
         }
       },
+      "review": {
+        "boundary_cases": "The first-cell existential gives a zero count at height zero. Height one has horizontal edges only, and the recurrence begins at height four.",
+        "correspondence": {
+          "conclusion": "The integer formal series for these counts, multiplied by the proposed denominator, equals Barker’s numerator.",
+          "correspondence": "The two denominator factors and the numerator match the source. The denominator is invertible and the constant count vanishes, so the original quotient and the cleared identity are equivalent.",
+          "definitions": "The target counts functions from the finite rectangle to the six colours, with horizontal and antidiagonal exclusions and row-major normalization.",
+          "hypotheses": "Array admissibility fixes the first cell and imposes both bond exclusions and all prior-occurrence rules. These are internal to the count.",
+          "reviewer": "site-review-iHMODYf90DasPdjpTCpcT_z6I0N26wCUbbpdbiBREqQ",
+          "scope": "All positive heights at fixed width five and six available colours are covered. The recurrence with the first three counts is an equivalent description of the same assertion.",
+          "source_statement": "The sequence NAME and positive OFFSET define Hardin’s count. The second FORMULA line records Barker’s empirical ordinary generating function."
+        },
+        "dependencies": "The frozen proposition imports Mathlib. The proof candidate imports the pinned Trureturing module with the corresponding literal count and series theorem.",
+        "domains": "Heights and finite indices range over natural positions, colour values are zero through five, and the series has integer coefficients.",
+        "evidence": {
+          "audit_sha256": "910d1c3e9859b3ea02c0783957c62c6c1340843bdb80d917a95438746f4e1ab0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "472bb0dc77d842f44caae393e6285fcf0466a9f541e911f0e81ffe69cc7b4981"
+        },
+        "nonvacuity": "The repeated row with alternating zero and one is admissible at each positive height, and the OEIS contains explicit height-two arrays.",
+        "preparer": "site-publication-80579630d11a32588fdc24402b2b454674f47427",
+        "reviewer": "site-review-iHMODYf90DasPdjpTCpcT_z6I0N26wCUbbpdbiBREqQ",
+        "source_sha256": "e09a265eef789588bed5a021c3b88418c694d1fbcfba5a9dd2289c03877131c1",
+        "target_digest": "abdbf5425dca7732510e420db2bdaac5b5825759bce360cc3814c7c3b40ac39e"
+      },
       "source": {
         "authors": [
           "Colin Barker"
@@ -34,7 +58,7 @@
         "revision": "80579630d11a32588fdc24402b2b454674f47427",
         "sha256": "e09a265eef789588bed5a021c3b88418c694d1fbcfba5a9dd2289c03877131c1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "abdbf5425dca7732510e420db2bdaac5b5825759bce360cc3814c7c3b40ac39e"
     }
   }
