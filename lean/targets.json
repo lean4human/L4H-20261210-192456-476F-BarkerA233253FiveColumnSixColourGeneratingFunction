@@ -30,9 +30,9 @@
         ],
         "locator": "OEIS A233253, rev. 7, NAME, OFFSET (1,1), and FORMULA, the line beginning “Empirical g.f.” credited to Colin Barker, 11 October 2018.",
         "path": "README.md",
-        "prior_credit": "R. H. Hardin created A233253 and defined the counted arrays in 2013. Colin Barker supplied the empirical generating function on 11 October 2018. The fixed TrureTuring theorem D5.S3.Combinatorics.TraceAvoidingArrays.HardinA233253TriangleStrip.result proves the identity for the literal count at every height.",
-        "revision": "0615c451a5d9bde94d2255946187b0f9376624c9",
-        "sha256": "698ad51e0a8dcdff41e1bc7d7a4a49b0a9277a49ba0c5c6d07af663584e19fab"
+        "prior_credit": "R. H. Hardin defined the arrays in 2013. Colin Barker contributed the empirical generating function on 11 October 2018. The fixed Trureturing five-column strip theorem proves the identity for the literal count at every height.",
+        "revision": "80579630d11a32588fdc24402b2b454674f47427",
+        "sha256": "e09a265eef789588bed5a021c3b88418c694d1fbcfba5a9dd2289c03877131c1"
       },
       "state": "preparing",
       "target_digest": "abdbf5425dca7732510e420db2bdaac5b5825759bce360cc3814c7c3b40ac39e"
