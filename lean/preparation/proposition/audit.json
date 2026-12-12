@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The original offset begins at positive height. The separately checked top-left requirement sets the count at height zero to zero.",
+      "clause": "literal-array-count",
+      "conclusion": "The cardinality counts each admissible array once with its literal entries. This implements the explicit normalization in the source NAME.",
+      "definitions": "The row index is a finite ordinal of size equal to the height. The column and colour indices are finite ordinals of sizes five and six.",
+      "dependencies": "The finite function universe and cardinality are supplied by Mathlib. The admissibility predicate is defined in the frozen target.",
+      "hypotheses": "The filter applies the top-left, horizontal, antidiagonal and row-major conditions jointly to every function on the rectangle.",
+      "nonvacuity": "At every positive height, repeat the row whose entries are zero, one, zero, one and zero. Every constrained pair then has colours zero and one.",
+      "quantifiers": "A count is attached to each natural height. Within each height the filter ranges over every function on the full indexed rectangle.",
+      "scope_and_credit": "Hardin introduced the counted five-column arrays in the sequence NAME. Barker’s later assertion concerns the series of these counts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At height zero the row type is empty. The first-cell existential fails for the empty rectangle, making the filtered count zero.",
+      "clause": "top-left-cell",
+      "conclusion": "At positive height the witness is uniquely the first row, and the conjunct is equivalent to requiring its first entry to be zero.",
+      "definitions": "The witness selects column zero in row zero. The finite-ordinal indices denote positions and the value at that position denotes a colour.",
+      "dependencies": "The existential depends only on the finite row type and the value of the array at its first column.",
+      "hypotheses": "The first-cell requirement is a conjunct of admissibility for every array, along with adjacency and precedence.",
+      "nonvacuity": "Hardin’s first displayed height-two example begins with colour zero, and the repeated alternating row gives a witness at every positive height.",
+      "quantifiers": "For each counted array the existential ranges over the finite row index type, and a witness must have numeric row index zero.",
+      "scope_and_credit": "The top-left normalization comes from Hardin’s NAME. The zero coefficient records the positive starting offset in the formal series.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every row contributes exactly the four internal horizontal edges. The last column has no successor edge outside the array.",
+      "clause": "horizontal-neighbours",
+      "conclusion": "For a colour between zero and five, the sum condition is equivalent to forbidding its complement in the same pair. This and the inequality match the source.",
+      "definitions": "The two embeddings of each column index of size four take the values of that index and its successor in the five-column row.",
+      "dependencies": "The target uses finite-ordinal successor embeddings and ordinary natural addition on the representatives.",
+      "hypotheses": "The endpoints must differ as colours, and their natural-number representatives must have sum different from five.",
+      "nonvacuity": "The sequence zero, one, zero, one and zero satisfies both tests on every one of its four horizontal edges.",
+      "quantifiers": "For every row the full admissibility predicate applies this row condition to all four adjacent column pairs.",
+      "scope_and_credit": "The edge rule is the horizontal part of Hardin’s NAME and runs across the entire rectangle.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At height one there are zero consecutive row pairs. At each higher height all consecutive row pairs are tested up to the last row.",
+      "clause": "antidiagonal-neighbours",
+      "conclusion": "The two tests encode the same-colour and complementary-colour exclusions for exactly the antidiagonal pairs described by Hardin.",
+      "definitions": "The upper endpoint takes the successor column, and the lower endpoint takes the preceding column. This gives the specified down-left antidiagonal.",
+      "dependencies": "The successor-row index is formed with the explicit in-bounds proof in the full admissibility predicate.",
+      "hypotheses": "Every such pair must have distinct colours, with representative values whose sum differs from five.",
+      "nonvacuity": "Repeating the alternating row gives opposite colours on every antidiagonal edge, each with representative sum one.",
+      "quantifiers": "Every row with a successor still inside the array is paired with that successor. Four column pairs are tested for each such pair of rows.",
+      "scope_and_credit": "The antidiagonal is specified in Hardin’s NAME, and the height-two examples exhibit this orientation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first cell has no predecessor. A colour whose occurrence would trigger an implication may be absent, in which case that implication places no demand.",
+      "clause": "row-major-precedence",
+      "conclusion": "The implications implement Hardin’s order of first appearances. Requiring a prior witness for the first occurrence also supplies one for every later occurrence.",
+      "definitions": "The strict row-major order is the disjunction of a smaller row and an equal row with a smaller column. The full array starts with both flags false.",
+      "dependencies": "Only ordered finite indices and array lookup define precedence. The flags are supplied explicitly by the full target at the start of the scan.",
+      "hypotheses": "Each occurrence of two, three or four requires a prior one. Each occurrence of three also requires a prior two.",
+      "nonvacuity": "A repeated alternating row uses zero and one and satisfies precedence at every positive height. The OEIS height-two examples include arrays using additional colours.",
+      "quantifiers": "Every cell is checked. An earlier witness can lie in any previous row or in a strictly earlier column of the same row.",
+      "scope_and_credit": "The normalization is part of Hardin’s count. The fixed upstream width-five count uses the same order predicate through the width-parameterized definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The height-zero term vanishes. Each higher degree corresponds to the count at that height, including the initial three positive degrees.",
+      "clause": "generating-function",
+      "conclusion": "The target multiplies the series by both denominator factors and equates the product to Barker’s numerator. Invertibility gives the stated quotient in either direction.",
+      "definitions": "The coefficient function takes the literal finite count and coerces it to an integer. The formal indeterminate is PowerSeries.X.",
+      "dependencies": "Mathlib supplies the integer formal power-series ring. The statement takes its coefficients from the frozen finite count and contains no assumed recurrence.",
+      "hypotheses": "The positive-height counts obey the four admissibility conditions and the height-zero count is zero. The denominator has constant coefficient one.",
+      "nonvacuity": "The counted sets contain arrays at every positive height, and the displayed nonzero numerator makes the proposed identity a substantive equality.",
+      "quantifiers": "The equality of formal series is coefficientwise at every natural index, with the original conjecture starting at positive height.",
+      "scope_and_credit": "Barker supplied the empirical generating function on 11 October 2018. Trureturing’s fixed result supplies a later proof of the same equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero has no contribution. Degrees one to three are initial data. At degree four all three recurrence predecessors have positive height.",
+      "clause": "equivalent-recurrence",
+      "conclusion": "The first three coefficients are thirty-six, thirteen thousand nine hundred fifty-two and six million forty-nine thousand seven hundred ninety-two. Each higher coefficient satisfies the recurrence because the cleared numerator has degree three. The three initial values and the full recurrence also determine the cleared product in every degree.",
+      "definitions": "The denominator coefficients in ascending degree are one, negative five hundred twelve, positive thirty-three thousand seven hundred ninety-two and negative five hundred eighty-nine thousand eight hundred twenty-four.",
+      "dependencies": "The equivalence follows by expanding the displayed denominator and comparing integer coefficients. The target expresses the equality directly.",
+      "hypotheses": "The original offset and the zero constant term fix the degree-zero coefficient. The first three positive coefficients carry the original initial data.",
+      "nonvacuity": "The initial values and recurrence determine each positive-height count inductively. Those coefficients also recover the full cleared identity.",
+      "quantifiers": "The recurrence is stated for every integer height from four onward, which corresponds to all Lean coefficient degrees at least four.",
+      "scope_and_credit": "The OEIS FORMULA and DATA supply the recurrence and its initial data. Together they express the same five-column claim as Barker’s generating function.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At positive height the first row exists. Its first entry must have colour zero for the array to be admissible.",
+      "clause": "zero-height-coefficient",
+      "conclusion": "The witness cannot exist at height zero, so the filtered cardinality and the constant coefficient are both zero.",
+      "definitions": "The height-zero rectangle has an empty finite row index. Its sole array is the empty function on positions.",
+      "dependencies": "The count and legality filter belong to the frozen target. The Mathlib power-series constructor uses them coefficient by coefficient.",
+      "hypotheses": "The legality filter requires a witness for row zero and a zero entry at its first column.",
+      "nonvacuity": "A repeated alternating row gives an admissible array for each positive height, and the zero-height rule only supplies the series boundary.",
+      "quantifiers": "The literal counting function takes any natural height, and the formal series uses its value in degree zero.",
+      "scope_and_credit": "Hardin’s offset starts the listed sequence at one. The zero constant coefficient expresses that offset in the translation of Barker’s conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "472bb0dc77d842f44caae393e6285fcf0466a9f541e911f0e81ffe69cc7b4981",
+  "repository": "lean4human/L4H-20261210-192456-476F-BarkerA233253FiveColumnSixColourGeneratingFunction",
+  "reviewer_operation": "site-review-iHMODYf90DasPdjpTCpcT_z6I0N26wCUbbpdbiBREqQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived OEIS entry gives the full array definition in NAME, starts the sequence at height one in OFFSET, and supplies the three initial counts in DATA. The second FORMULA line is Barker’s empirical generating function of 11 October 2018. The frozen target uses every indexed array, both edge families, top-left zero and both row-major implications. It counts zero arrays at height zero and takes the literal counts in every higher degree. The two denominator factors have product with constant coefficient one, so the cleared identity expresses the original quotient. The first FORMULA line with the initial counts is equivalent by comparing coefficients, and there is one independent assertion in this entry.",
+  "source_digest": "e09a265eef789588bed5a021c3b88418c694d1fbcfba5a9dd2289c03877131c1",
+  "target_id": "proposition"
+}

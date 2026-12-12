@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each $n\\ge 1$, let $a(n)$ count the arrays $A=(A_{i,j})$ with row indices $0\\le i<n$, column indices $0\\le j<5$, and entries in $\\{0,1,2,3,4,5\\}$.",
+      "id": "literal-array-count",
+      "lean_fragment": "def a233253Count (n : ℕ) : ℕ :=\n  (Finset.univ.filter (fun A : Fin n × Fin 5 → Fin 6 => a233253Legal A)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Require $A_{0,0}=0$.",
+      "id": "top-left-cell",
+      "lean_fragment": "private def a233253Legal {n : ℕ} (A : Fin n × Fin 5 → Fin 6) : Prop :=\n  (∃ i : Fin n, i.val = 0 ∧ A (i, 0) = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "On every horizontal pair $(i,j),(i,j+1)$ and every antidiagonal pair $(i,j+1),(i+1,j)$ whose cells lie in the array, the two entries must differ and their sum must differ from $5$.",
+      "id": "horizontal-neighbours",
+      "lean_fragment": "private def a233253RowLegal (c : A233253Row) : Prop :=\n  ∀ j : Fin 4, c j.castSucc ≠ c j.succ ∧ (c j.castSucc).val + (c j.succ).val ≠ 5",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "On every horizontal pair $(i,j),(i,j+1)$ and every antidiagonal pair $(i,j+1),(i+1,j)$ whose cells lie in the array, the two entries must differ and their sum must differ from $5$.",
+      "id": "antidiagonal-neighbours",
+      "lean_fragment": "private def a233253AntidiagonalLegal (c d : A233253Row) : Prop :=\n  ∀ j : Fin 4, c j.succ ≠ d j.castSucc ∧ (c j.succ).val + (d j.castSucc).val ≠ 5",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Read the rows from top to bottom and each row from left to right. Every occurrence of $2$, $3$ or $4$ must have an earlier $1$, and every occurrence of $3$ must also have an earlier $2$. A colour may be absent.",
+      "id": "row-major-precedence",
+      "lean_fragment": "private def a233253Prior {n : ℕ} (f : Fin n → A233253Row)\n    (i : Fin n) (j : Fin 5) (d : Fin 6) : Prop :=\n  ∃ r c, (r < i ∨ r = i ∧ c < j) ∧ f r c = d\n\nprivate instance a233253DecidablePrior {n : ℕ} (f : Fin n → A233253Row)\n    (i : Fin n) (j : Fin 5) (d : Fin 6) : Decidable (a233253Prior f i j d) :=\n  inferInstanceAs (Decidable (∃ _ _, _ ∧ _))\n\n-- The two flags record whether 1 and 2 were seen before scanning these rows.\nprivate def a233253Normal {n : ℕ} (s : Bool × Bool) (f : Fin n → A233253Row) : Prop :=\n  ∀ i j, ((f i j = 2 ∨ f i j = 3 ∨ f i j = 4) → s.1 = true ∨ a233253Prior f i j 1) ∧\n    (f i j = 3 → s.2 = true ∨ a233253Prior f i j 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the count $a(n)$ of admissible $n\\times 5$ arrays satisfy Colin Barker’s proposed ordinary generating function?\n$$\n\\sum_{n\\ge 1} a(n)x^n\n=\\frac{4x(9-1120x+30720x^2)}{(1-32x)(1-480x+18432x^2)}.\n$$\nThe equality is in $\\mathbb{Z}[[x]]$. The denominator has constant coefficient $1$, so the quotient is defined as a formal power series.",
+      "id": "generating-function",
+      "lean_fragment": "open PowerSeries in\ndef wishpool_target_prop : Prop :=\n  (1 - 32 * X) * (1 - 480 * X + 18432 * X ^ 2) *\n    (PowerSeries.mk fun n => (a233253Count n : ℤ)) = 4 * X * (9 - 1120 * X + 30720 * X ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, the first three counts are $36$, $13952$ and $6049792$, and for every integer $n\\ge 4$,\n$$a(n)=512a(n-1)-33792a(n-2)+589824a(n-3).$$",
+      "id": "equivalent-recurrence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  (1 - 32 * X) * (1 - 480 * X + 18432 * X ^ 2) *\n    (PowerSeries.mk fun n => (a233253Count n : ℤ)) = 4 * X * (9 - 1120 * X + 30720 * X ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take $a(0)=0$ when forming the series.",
+      "id": "zero-height-coefficient",
+      "lean_fragment": "def a233253Count (n : ℕ) : ℕ :=\n  (Finset.univ.filter (fun A : Fin n × Fin 5 → Fin 6 => a233253Legal A)).card",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-80579630d11a32588fdc24402b2b454674f47427",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement counts the arrays directly and clears the denominator of the proposed integer formal power series. Trureturing records a proof of the resulting identity for the full sequence.",
+      "credit": "R. H. Hardin defined the arrays in the OEIS in December 2013. Colin Barker supplied the empirical generating function on 11 October 2018. Trureturing later formalized its proof in Lean.",
+      "motivation": "Barker proposed a rational ordinary generating function for the number of admissible five-column arrays with six available colours. If the conjecture holds, three initial counts and a third-order recurrence determine all positive-height counts.",
+      "statement": "Does the count $a(n)$ of admissible $n\\times 5$ arrays satisfy Colin Barker’s proposed ordinary generating function?\n$$\n\\sum_{n\\ge 1} a(n)x^n\n=\\frac{4x(9-1120x+30720x^2)}{(1-32x)(1-480x+18432x^2)}.\n$$\nThe equality is in $\\mathbb{Z}[[x]]$. The denominator has constant coefficient $1$, so the quotient is defined as a formal power series.\n\nEquivalently, the first three counts are $36$, $13952$ and $6049792$, and for every integer $n\\ge 4$,\n$$a(n)=512a(n-1)-33792a(n-2)+589824a(n-3).$$",
+      "title": "Barker’s generating-function conjecture for five-column six-colour arrays (OEIS A233253)"
+    },
+    "zh": {
+      "contribution": "形式化直接对符合条件的数组计数，并在整数形式幂级数环中将所提等式化为清除分母的形式。Trureturing 记录了涵盖完整数列的证明。",
+      "credit": "R. H. Hardin 于 2013 年 12 月在《整数数列在线百科全书》中定义了这些数组。Colin Barker 于 2018 年 10 月 11 日给出经验生成函数。Trureturing 后来用 Lean 形式化了证明。",
+      "motivation": "巴克为符合条件的五列六色数组的计数提出了一个有理普通生成函数。若猜想成立，由前三个正高度的计数和三阶递推即可确定所有正高度的计数。",
+      "statement": "对于符合下列条件的 $n\\times 5$ 数组，Colin Barker 提出的普通生成函数是否给出其计数 $a(n)$？\n$$\n\\sum_{n\\ge 1} a(n)x^n\n=\\frac{4x(9-1120x+30720x^2)}{(1-32x)(1-480x+18432x^2)}.\n$$\n这里比较的是 $\\mathbb{Z}[[x]]$ 中的形式幂级数。分母的常数项为 $1$，因此在该环中可逆。\n\n等价地，前三项计数分别为 $36$、$13952$ 和 $6049792$，且对每个整数 $n\\ge 4$ 均有\n$$a(n)=512a(n-1)-33792a(n-2)+589824a(n-3).$$",
+      "title": "巴克的五列六色数组生成函数猜想（OEIS A233253）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-192456-476F-BarkerA233253FiveColumnSixColourGeneratingFunction",
+  "review_scope": {
+    "boundary_cases": "The first-cell existential gives a zero count at height zero. Height one has horizontal edges only, and the recurrence begins at height four.",
+    "correspondence": {
+      "conclusion": "The integer formal series for these counts, multiplied by the proposed denominator, equals Barker’s numerator.",
+      "correspondence": "The two denominator factors and the numerator match the source. The denominator is invertible and the constant count vanishes, so the original quotient and the cleared identity are equivalent.",
+      "definitions": "The target counts functions from the finite rectangle to the six colours, with horizontal and antidiagonal exclusions and row-major normalization.",
+      "hypotheses": "Array admissibility fixes the first cell and imposes both bond exclusions and all prior-occurrence rules. These are internal to the count.",
+      "reviewer": "site-review-iHMODYf90DasPdjpTCpcT_z6I0N26wCUbbpdbiBREqQ",
+      "scope": "All positive heights at fixed width five and six available colours are covered. The recurrence with the first three counts is an equivalent description of the same assertion.",
+      "source_statement": "The sequence NAME and positive OFFSET define Hardin’s count. The second FORMULA line records Barker’s empirical ordinary generating function."
+    },
+    "dependencies": "The frozen proposition imports Mathlib. The proof candidate imports the pinned Trureturing module with the corresponding literal count and series theorem.",
+    "domains": "Heights and finite indices range over natural positions, colour values are zero through five, and the series has integer coefficients.",
+    "nonvacuity": "The repeated row with alternating zero and one is admissible at each positive height, and the OEIS contains explicit height-two arrays.",
+    "preparer": "site-publication-80579630d11a32588fdc24402b2b454674f47427",
+    "reviewer": "site-review-iHMODYf90DasPdjpTCpcT_z6I0N26wCUbbpdbiBREqQ",
+    "source_sha256": "e09a265eef789588bed5a021c3b88418c694d1fbcfba5a9dd2289c03877131c1",
+    "target_digest": "abdbf5425dca7732510e420db2bdaac5b5825759bce360cc3814c7c3b40ac39e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Colin Barker"
+    ],
+    "locator": "OEIS A233253, rev. 7, NAME, OFFSET (1,1), and FORMULA, the line beginning “Empirical g.f.” credited to Colin Barker, 11 October 2018.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin defined the arrays in 2013. Colin Barker contributed the empirical generating function on 11 October 2018. The fixed Trureturing five-column strip theorem proves the identity for the literal count at every height.",
+    "revision": "80579630d11a32588fdc24402b2b454674f47427",
+    "sha256": "e09a265eef789588bed5a021c3b88418c694d1fbcfba5a9dd2289c03877131c1"
+  },
+  "source_digest": "e09a265eef789588bed5a021c3b88418c694d1fbcfba5a9dd2289c03877131c1",
+  "sources": {
+    "README.md": {
+      "sha256": "e09a265eef789588bed5a021c3b88418c694d1fbcfba5a9dd2289c03877131c1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- OEIS A233253 (NAME, OFFSET and Barker's empirical generating function in FORMULA).\nprivate abbrev A233253Row := Fin 5 → Fin 6\n\nprivate def a233253Prior {n : ℕ} (f : Fin n → A233253Row)\n    (i : Fin n) (j : Fin 5) (d : Fin 6) : Prop :=\n  ∃ r c, (r < i ∨ r = i ∧ c < j) ∧ f r c = d\n\nprivate instance a233253DecidablePrior {n : ℕ} (f : Fin n → A233253Row)\n    (i : Fin n) (j : Fin 5) (d : Fin 6) : Decidable (a233253Prior f i j d) :=\n  inferInstanceAs (Decidable (∃ _ _, _ ∧ _))\n\n-- The two flags record whether 1 and 2 were seen before scanning these rows.\nprivate def a233253Normal {n : ℕ} (s : Bool × Bool) (f : Fin n → A233253Row) : Prop :=\n  ∀ i j, ((f i j = 2 ∨ f i j = 3 ∨ f i j = 4) → s.1 = true ∨ a233253Prior f i j 1) ∧\n    (f i j = 3 → s.2 = true ∨ a233253Prior f i j 2)\n\nprivate instance a233253DecidableNormal {n : ℕ} (s : Bool × Bool)\n    (f : Fin n → A233253Row) : Decidable (a233253Normal s f) :=\n  inferInstanceAs (Decidable (∀ _ _, (_ → _) ∧ (_ → _)))\n\nprivate def a233253RowLegal (c : A233253Row) : Prop :=\n  ∀ j : Fin 4, c j.castSucc ≠ c j.succ ∧ (c j.castSucc).val + (c j.succ).val ≠ 5\n\nprivate instance a233253DecidableRowLegal (c : A233253Row) :\n    Decidable (a233253RowLegal c) :=\n  inferInstanceAs (Decidable (∀ _, _ ∧ _))\n\nprivate def a233253AntidiagonalLegal (c d : A233253Row) : Prop :=\n  ∀ j : Fin 4, c j.succ ≠ d j.castSucc ∧ (c j.succ).val + (d j.castSucc).val ≠ 5\n\nprivate instance a233253DecidableAntidiagonalLegal (c d : A233253Row) :\n    Decidable (a233253AntidiagonalLegal c d) :=\n  inferInstanceAs (Decidable (∀ _, _ ∧ _))\n\nprivate def a233253Legal {n : ℕ} (A : Fin n × Fin 5 → Fin 6) : Prop :=\n  (∃ i : Fin n, i.val = 0 ∧ A (i, 0) = 0) ∧\n    (∀ i, a233253RowLegal (fun j => A (i, j))) ∧\n    (∀ (i : Fin n) (h : i.val + 1 < n), a233253AntidiagonalLegal (fun j => A (i, j))\n      (fun j => A (⟨i.val + 1, h⟩, j))) ∧\n    a233253Normal (false, false) (fun i j => A (i, j))\n\nprivate instance a233253DecidableLegal {n : ℕ} (A : Fin n × Fin 5 → Fin 6) :\n    Decidable (a233253Legal A) :=\n  inferInstanceAs (Decidable (_ ∧ _ ∧ _ ∧ _))\n\n-- Count each admissible array once. The top-left requirement gives zero at height zero.\ndef a233253Count (n : ℕ) : ℕ :=\n  (Finset.univ.filter (fun A : Fin n × Fin 5 → Fin 6 => a233253Legal A)).card\n\nopen PowerSeries in\ndef wishpool_target_prop : Prop :=\n  (1 - 32 * X) * (1 - 480 * X + 18432 * X ^ 2) *\n    (PowerSeries.mk fun n => (a233253Count n : ℤ)) = 4 * X * (9 - 1120 * X + 30720 * X ^ 2)\n",
+    "state": "preparing",
+    "target_digest": "abdbf5425dca7732510e420db2bdaac5b5825759bce360cc3814c7c3b40ac39e"
+  },
+  "target_id": "proposition"
+}
